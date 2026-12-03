@@ -1,6 +1,9 @@
+"""Provider routing, Streamlit secrets sync, and cross-provider failover for Gemini and Groq."""
+
 from __future__ import annotations
 
 import os
+from collections.abc import Mapping
 from typing import Any, Literal
 
 from dotenv import load_dotenv
@@ -15,18 +18,68 @@ load_dotenv()
 RouteKind = Literal["fast", "quality"]
 ProviderPreference = Literal["hybrid", "gemini", "groq"]
 
+_KNOWN_KEYS = ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GROQ_API_KEY", "GROK_API_KEY", "TAVILY_API_KEY")
+
+
+def _lookup_streamlit_secrets() -> dict[str, str]:
+    found: dict[str, str] = {}
+    try:
+        import streamlit as st
+
+        secrets = st.secrets
+        for key, value in secrets.items():
+            if isinstance(value, str) and value.strip():
+                found[str(key).strip().upper()] = value.strip()
+            elif isinstance(value, Mapping):
+                for sub_key, sub_val in value.items():
+                    if isinstance(sub_val, str) and sub_val.strip():
+                        found[str(sub_key).strip().upper()] = sub_val.strip()
+    except Exception:
+        pass
+    return found
+
+
+def sync_secrets_to_env() -> None:
+    """Populate os.environ from Streamlit secrets when running on Streamlit Cloud."""
+    for key, value in _lookup_streamlit_secrets().items():
+        if not os.getenv(key):
+            os.environ[key] = value
+
+
+def get_secret(name: str) -> str | None:
+    """Resolve a secret from environment variables or Streamlit Cloud secrets."""
+    val = os.getenv(name)
+    if val and val.strip():
+        return val.strip()
+    sync_secrets_to_env()
+    val = os.getenv(name)
+    if val and val.strip():
+        return val.strip()
+    return _lookup_streamlit_secrets().get(name.upper())
+
+
+def get_gemini_api_key() -> str | None:
+    """Return the Gemini API key from GEMINI_API_KEY or GOOGLE_API_KEY."""
+    return get_secret("GEMINI_API_KEY") or get_secret("GOOGLE_API_KEY")
+
 
 def get_groq_api_key() -> str | None:
     """Return the Groq API key from GROQ_API_KEY or GROK_API_KEY."""
-    return os.getenv("GROQ_API_KEY") or os.getenv("GROK_API_KEY")
+    return get_secret("GROQ_API_KEY") or get_secret("GROK_API_KEY")
+
+
+def get_tavily_api_key() -> str | None:
+    """Return the Tavily API key from environment or Streamlit secrets."""
+    return get_secret("TAVILY_API_KEY")
 
 
 def get_provider_status() -> dict[str, bool]:
     """Return configuration status flags for required API keys without exposing secrets."""
+    sync_secrets_to_env()
     return {
-        "gemini": bool(os.getenv("GEMINI_API_KEY")),
+        "gemini": bool(get_gemini_api_key()),
         "groq": bool(get_groq_api_key()),
-        "tavily": bool(os.getenv("TAVILY_API_KEY")),
+        "tavily": bool(get_tavily_api_key()),
     }
 
 
@@ -50,7 +103,8 @@ def _build_candidates(
     preference: ProviderPreference = "hybrid",
 ) -> list[tuple[str, BaseChatModel]]:
     """Build ordered (label, model) failover chain based on route and provider preference."""
-    gemini_key = os.getenv("GEMINI_API_KEY")
+    sync_secrets_to_env()
+    gemini_key = get_gemini_api_key()
     groq_key = get_groq_api_key()
 
     max_out = 950 if route == "fast" else 1500
@@ -96,7 +150,7 @@ def _build_candidates(
 
     candidates = [pool[key] for key in order if key in pool]
     if not candidates:
-        raise RuntimeError("Missing LLM credentials. Configure GEMINI_API_KEY or GROQ_API_KEY in .env.")
+        raise RuntimeError("Missing LLM credentials. Configure GEMINI_API_KEY or GROQ_API_KEY.")
     return candidates
 
 

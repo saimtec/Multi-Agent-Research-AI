@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import asyncio
 import concurrent.futures
-import os
 from urllib.parse import urlparse
 
 import aiohttp
@@ -10,6 +9,8 @@ from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 from pydantic import BaseModel
 from tavily import TavilyClient
+
+from model_router import get_tavily_api_key
 
 load_dotenv()
 
@@ -45,9 +46,9 @@ def _clean_html(html: str) -> str:
 
 def search_tavily_sources(topic_query: str, max_results: int = 4) -> list[SourceItem]:
     """Search the web directly via Tavily without spending an LLM tool-calling round-trip."""
-    api_key = os.getenv("TAVILY_API_KEY")
+    api_key = get_tavily_api_key()
     if not api_key:
-        raise RuntimeError("TAVILY_API_KEY is not configured in .env.")
+        raise RuntimeError("TAVILY_API_KEY is not configured in .env or Streamlit Secrets.")
 
     client = TavilyClient(api_key=api_key)
     response = client.search(query=topic_query, max_results=max_results)
