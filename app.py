@@ -11,7 +11,7 @@ from main import execute_research_workflow
 from model_router import ProviderPreference, get_provider_status
 
 st.set_page_config(
-    page_title="NexusResearch | Multi-Agent Intelligence",
+    page_title="SaimTec Research AI | Multi-Agent Intelligence",
     page_icon="🛰️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -312,8 +312,8 @@ def _slugify(text: str) -> str:
 
 def _render_sidebar() -> dict[str, Any]:
     with st.sidebar:
-        st.markdown("### 🛰️ NexusResearch")
-        st.caption("Free-Tier Multi-Agent Intelligence Engine")
+        st.markdown("### 🛰️ SaimTec Research")
+        st.caption("Autonomous Multi-Agent Intelligence")
 
         status = get_provider_status()
         gemini_badge = '<span class="status-dot-ok">● Ready</span>' if status["gemini"] else '<span class="status-dot-off">● Missing</span>'
@@ -380,7 +380,7 @@ def _render_hero() -> None:
         """
         <div class="hero-shell">
             <div class="hero-eyebrow">Multi-Agent Research Workstation · Gemini + Groq Failover</div>
-            <h1 class="hero-title">NexusResearch AI</h1>
+            <h1 class="hero-title">SaimTec Research AI</h1>
             <p class="hero-sub">
                 Token-frugal autonomous research pipeline combining direct Tavily discovery, concurrent async web
                 extraction, dual-provider LLM routing, and an automated critique-and-revision quality gate.

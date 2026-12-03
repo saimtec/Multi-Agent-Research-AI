@@ -16,7 +16,7 @@ load_dotenv()
 _NOISE_TAGS = ["script", "style", "nav", "footer", "header", "aside", "form", "noscript", "svg"]
 _MAX_SNIPPET_CHARS = 240
 _MAX_PAGE_CHARS = 2000
-_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; NexusResearchBot/1.0)"}
+_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; SaimTecResearchBot/1.0)"}
 
 
 class SourceItem(BaseModel):
