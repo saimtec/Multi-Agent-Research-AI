@@ -26,8 +26,8 @@ def _lookup_streamlit_secrets() -> dict[str, str]:
     try:
         import streamlit as st
 
-        secrets = st.secrets
-        for key, value in secrets.items():
+        raw = st.secrets.to_dict() if hasattr(st.secrets, "to_dict") else dict(st.secrets)
+        for key, value in raw.items():
             if isinstance(value, str) and value.strip():
                 found[str(key).strip().upper()] = value.strip()
             elif isinstance(value, Mapping):

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 from typing import Any
 
@@ -31,31 +32,31 @@ html, body, [class*="css"] {
 
 .stApp {
     background:
-        radial-gradient(ellipse 65% 42% at 22% -6%, rgba(249, 115, 22, 0.14), transparent 70%),
-        radial-gradient(ellipse 50% 35% at 88% 8%, rgba(34, 197, 94, 0.06), transparent 70%),
-        #090A0F;
+        radial-gradient(ellipse 68% 45% at 18% -8%, rgba(99, 102, 241, 0.18), transparent 70%),
+        radial-gradient(ellipse 52% 38% at 88% 6%, rgba(56, 189, 248, 0.14), transparent 70%),
+        #070B14;
     color: #F1F5F9;
 }
 
 #MainMenu, footer { visibility: hidden; }
 header[data-testid="stHeader"] {
-    background: rgba(9, 10, 15, 0.65);
+    background: rgba(7, 11, 20, 0.7);
     backdrop-filter: blur(8px);
 }
 
 .block-container {
-    padding-top: 2.1rem;
+    padding-top: 2rem;
     padding-bottom: 3rem;
     max-width: 1240px;
 }
 
 .brand-card {
-    background: linear-gradient(145deg, rgba(20, 22, 30, 0.92), rgba(14, 16, 22, 0.92));
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(145deg, rgba(16, 23, 40, 0.94), rgba(11, 16, 28, 0.94));
+    border: 1px solid rgba(56, 189, 248, 0.18);
     border-radius: 16px;
     padding: 1.25rem 1.4rem;
-    margin-bottom: 1.35rem;
-    box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.9);
+    margin-bottom: 1.25rem;
+    box-shadow: 0 20px 45px -26px rgba(0, 0, 0, 0.9);
 }
 
 .brand-top {
@@ -77,29 +78,31 @@ header[data-testid="stHeader"] {
 }
 
 .brand-accent {
-    color: #F97316;
+    background: linear-gradient(95deg, #38BDF8, #818CF8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .brand-sub {
     color: #94A3B8;
     font-size: 0.88rem;
-    line-height: 1.45;
+    line-height: 1.48;
     margin: 0;
 }
 
 .status-strip {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
     flex-wrap: wrap;
 }
 
 .status-chip-ok {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.69rem;
-    color: #4ADE80;
-    background: rgba(34, 197, 94, 0.11);
-    border: 1px solid rgba(74, 222, 128, 0.25);
+    color: #34D399;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.28);
     border-radius: 999px;
     padding: 0.18rem 0.55rem;
 }
@@ -107,9 +110,9 @@ header[data-testid="stHeader"] {
 .status-chip-off {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.69rem;
-    color: #F87171;
-    background: rgba(248, 113, 113, 0.1);
-    border: 1px solid rgba(248, 113, 113, 0.28);
+    color: #FB7185;
+    background: rgba(251, 113, 133, 0.11);
+    border: 1px solid rgba(251, 113, 133, 0.28);
     border-radius: 999px;
     padding: 0.18rem 0.55rem;
 }
@@ -130,53 +133,53 @@ header[data-testid="stHeader"] {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #64748B;
-    margin: 0.9rem 0 0.45rem 0;
+    margin: 0.85rem 0 0.45rem 0;
 }
 
 .stTextInput > div > div > input {
-    background-color: #1A1D26 !important;
+    background-color: #131B2E !important;
     color: #F8FAFC !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
     border-radius: 10px !important;
     padding: 0.72rem 0.95rem !important;
-    font-size: 0.96rem !important;
+    font-size: 0.95rem !important;
 }
 
 .stTextInput > div > div > input:focus {
-    border-color: #F97316 !important;
-    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.45) !important;
+    border-color: #38BDF8 !important;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45) !important;
 }
 
 div[data-testid="stFormSubmitButton"] > button,
 button[kind="primary"] {
-    background: linear-gradient(95deg, #F97316, #EA580C) !important;
+    background: linear-gradient(95deg, #6366F1, #0EA5E9) !important;
     color: #FFFFFF !important;
     border: none !important;
     border-radius: 10px !important;
     font-weight: 600 !important;
     font-size: 0.96rem !important;
     padding: 0.68rem 1.2rem !important;
-    box-shadow: 0 10px 26px -12px rgba(249, 115, 22, 0.75) !important;
+    box-shadow: 0 12px 28px -12px rgba(56, 189, 248, 0.65) !important;
     transition: transform 0.15s ease, filter 0.15s ease !important;
 }
 
 div[data-testid="stFormSubmitButton"] > button:hover,
 button[kind="primary"]:hover {
-    filter: brightness(1.07);
+    filter: brightness(1.08);
     transform: translateY(-1px);
 }
 
 button[kind="secondary"] {
-    background: #14161E !important;
+    background: #0E1422 !important;
     color: #CBD5E1 !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
     border-radius: 8px !important;
-    font-size: 0.8rem !important;
-    padding: 0.38rem 0.7rem !important;
+    font-size: 0.78rem !important;
+    padding: 0.4rem 0.55rem !important;
 }
 
 button[kind="secondary"]:hover {
-    border-color: rgba(249, 115, 22, 0.55) !important;
+    border-color: rgba(56, 189, 248, 0.6) !important;
     color: #F8FAFC !important;
 }
 
@@ -189,12 +192,12 @@ button[kind="secondary"]:hover {
 }
 
 .pipe-card {
-    background: #111319;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-left: 3px solid rgba(148, 163, 184, 0.28);
+    background: #0E1422;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-left: 3px solid #334155;
     border-radius: 12px;
     padding: 0.9rem 1.1rem;
-    margin-bottom: 0.78rem;
+    margin-bottom: 0.75rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -202,26 +205,26 @@ button[kind="secondary"]:hover {
 }
 
 .pipe-card.running {
-    border-left: 3px solid #F97316;
-    background: linear-gradient(90deg, rgba(249, 115, 22, 0.09), #111319 55%);
-    border-color: rgba(249, 115, 22, 0.28);
+    border-left: 3px solid #38BDF8;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.11), #0E1422 55%);
+    border-color: rgba(56, 189, 248, 0.32);
 }
 
 .pipe-card.done {
-    border-left: 3px solid #22C55E;
-    background: linear-gradient(90deg, rgba(34, 197, 94, 0.07), #111319 55%);
-    border-color: rgba(34, 197, 94, 0.22);
+    border-left: 3px solid #10B981;
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.09), #0E1422 55%);
+    border-color: rgba(16, 185, 129, 0.26);
 }
 
 .pipe-card.skipped {
-    border-left: 3px solid #64748B;
-    opacity: 0.78;
+    border-left: 3px solid #475569;
+    opacity: 0.76;
 }
 
 .pipe-left {
     display: flex;
     flex-direction: column;
-    gap: 0.22rem;
+    gap: 0.2rem;
 }
 
 .pipe-title-row {
@@ -234,7 +237,7 @@ button[kind="secondary"]:hover {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.76rem;
     font-weight: 600;
-    color: #F59E0B;
+    color: #38BDF8;
 }
 
 .pipe-name {
@@ -255,22 +258,22 @@ button[kind="secondary"]:hover {
 
 .pipe-state-idle {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     color: #64748B;
 }
 
 .pipe-state-running {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 600;
-    color: #FB923C;
+    color: #38BDF8;
 }
 
 .pipe-state-done {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 600;
-    color: #4ADE80;
+    color: #34D399;
 }
 
 .pipe-model {
@@ -292,8 +295,8 @@ button[kind="secondary"]:hover {
 }
 
 .kpi-card {
-    background: #111319;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0E1422;
+    border: 1px solid rgba(148, 163, 184, 0.16);
     border-radius: 12px;
     padding: 0.9rem 1.05rem;
 }
@@ -317,21 +320,21 @@ button[kind="secondary"]:hover {
 .kpi-note {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.71rem;
-    color: #4ADE80;
+    color: #38BDF8;
     margin-top: 0.2rem;
 }
 
 .brief-surface {
-    background: #111319;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0E1422;
+    border: 1px solid rgba(148, 163, 184, 0.16);
     border-radius: 14px;
     padding: 1.45rem 1.7rem;
     margin-top: 0.5rem;
 }
 
 .source-card {
-    background: #111319;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0E1422;
+    border: 1px solid rgba(148, 163, 184, 0.16);
     border-radius: 12px;
     padding: 0.95rem 1.1rem;
     margin-bottom: 0.75rem;
@@ -348,15 +351,15 @@ button[kind="secondary"]:hover {
 .source-domain {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.73rem;
-    color: #FB923C;
+    color: #38BDF8;
 }
 
 .badge-ok {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.69rem;
-    color: #4ADE80;
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(74, 222, 128, 0.28);
+    color: #34D399;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.28);
     border-radius: 999px;
     padding: 0.14rem 0.55rem;
 }
@@ -379,7 +382,7 @@ button[kind="secondary"]:hover {
 }
 
 .source-title:hover {
-    color: #F97316;
+    color: #38BDF8;
     text-decoration: underline;
 }
 
@@ -392,30 +395,36 @@ button[kind="secondary"]:hover {
 
 .stTabs [data-baseweb="tab-list"] {
     gap: 0.4rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 .stTabs [data-baseweb="tab"] {
-    background: #111319;
+    background: #0E1422;
     border-radius: 8px 8px 0 0;
     padding: 0.5rem 0.95rem;
     color: #94A3B8;
 }
 
 .stTabs [aria-selected="true"] {
-    background: rgba(249, 115, 22, 0.12) !important;
-    color: #FB923C !important;
-    border-bottom: 2px solid #F97316 !important;
+    background: rgba(56, 189, 248, 0.14) !important;
+    color: #38BDF8 !important;
+    border-bottom: 2px solid #38BDF8 !important;
 }
 </style>
 """
 
-st.markdown(_CUSTOM_CSS, unsafe_allow_html=True)
+
+def _html(markup: str) -> str:
+    """Strip leading whitespace per line so CommonMark never parses HTML as a code block."""
+    return "\n".join(line.lstrip() for line in markup.strip().splitlines() if line.strip())
+
+
+st.markdown(_html(_CUSTOM_CSS), unsafe_allow_html=True)
 
 _DEMO_TOPICS = [
-    "Quantum computing breakthroughs in 2026",
-    "Groq LPU vs GPU inference economics",
-    "Agentic RAG vs GraphRAG tradeoffs",
+    "Quantum Computing 2026",
+    "Groq LPU vs GPU",
+    "Agentic vs GraphRAG",
 ]
 
 _STAGE_BLUEPRINT = [
@@ -433,7 +442,7 @@ def _init_session_state() -> None:
     if "active_result" not in st.session_state:
         st.session_state.active_result = None
     if "topic_input" not in st.session_state:
-        st.session_state.topic_input = "Quantum computing breakthroughs in 2026"
+        st.session_state.topic_input = "Quantum Computing 2026"
 
 
 def _slugify(text: str) -> str:
@@ -493,27 +502,28 @@ def _render_pipeline_cards(placeholder: Any, stage_map: dict[str, dict[str, str]
 
         meta_html = f'<div class="pipe-model">{html.escape(info["meta"])}</div>' if info.get("meta") else ""
         blocks.append(
-            f"""
-            <div class="{card_cls}">
+            _html(
+                f"""
+                <div class="{card_cls}">
                 <div class="pipe-left">
-                    <div class="pipe-title-row">
-                        <span class="pipe-num">{num}</span>
-                        <span class="pipe-name">{html.escape(title)}</span>
-                    </div>
-                    <div class="pipe-desc">{html.escape(info['desc'])}</div>
+                <div class="pipe-title-row">
+                <span class="pipe-num">{num}</span>
+                <span class="pipe-name">{html.escape(title)}</span>
+                </div>
+                <div class="pipe-desc">{html.escape(info['desc'])}</div>
                 </div>
                 <div class="pipe-right">
-                    {right_top}
-                    {meta_html}
+                {right_top}
+                {meta_html}
                 </div>
-            </div>
-            """
+                </div>
+                """
+            )
         )
     placeholder.markdown("\n".join(blocks), unsafe_allow_html=True)
 
 
 def _render_sidebar() -> dict[str, Any]:
-    status = get_provider_status()
     with st.sidebar:
         st.markdown("### ⚡ Engine Settings")
         st.caption("Configure routing, scraping depth, and quality gate")
@@ -538,6 +548,17 @@ def _render_sidebar() -> dict[str, Any]:
             disabled=not auto_revise,
         )
 
+        with st.expander("API Keys (Session Override)"):
+            g_in = st.text_input("GEMINI_API_KEY", type="password", placeholder="Paste if not in Secrets")
+            q_in = st.text_input("GROQ_API_KEY", type="password", placeholder="Paste if not in Secrets")
+            t_in = st.text_input("TAVILY_API_KEY", type="password", placeholder="Paste if not in Secrets")
+            if g_in.strip():
+                os.environ["GEMINI_API_KEY"] = g_in.strip()
+            if q_in.strip():
+                os.environ["GROQ_API_KEY"] = q_in.strip()
+            if t_in.strip():
+                os.environ["TAVILY_API_KEY"] = t_in.strip()
+
         if st.session_state.history:
             st.divider()
             st.markdown("#### Session History")
@@ -548,6 +569,7 @@ def _render_sidebar() -> dict[str, Any]:
                     st.session_state.active_result = item
                     st.rerun()
 
+    status = get_provider_status()
     return {
         "preference": route_choice,
         "max_results": max_results,
@@ -566,18 +588,20 @@ def _render_brand_card(status: dict[str, bool]) -> None:
         chips.append(f'<span class="{cls}">{dot} {label}</span>')
 
     st.markdown(
-        f"""
-        <div class="brand-card">
+        _html(
+            f"""
+            <div class="brand-card">
             <div class="brand-top">
-                <h1 class="brand-name">SaimTec <span class="brand-accent">Research AI</span></h1>
-                <div class="status-strip">{''.join(chips)}</div>
+            <h1 class="brand-name">SaimTec <span class="brand-accent">Research AI</span></h1>
+            <div class="status-strip">{''.join(chips)}</div>
             </div>
             <p class="brand-sub">
-                Autonomous multi-agent research pipeline with concurrent web scraping, Gemini &amp; Groq failover,
-                and an automated editorial critique loop.
+            Autonomous multi-agent research pipeline with concurrent web scraping, Gemini &amp; Groq failover,
+            and an automated editorial critique loop.
             </p>
-        </div>
-        """,
+            </div>
+            """
+        ),
         unsafe_allow_html=True,
     )
 
@@ -603,30 +627,32 @@ def _render_kpis(result: dict[str, Any]) -> None:
     provider_text = " + ".join(providers) if providers else "N/A"
 
     st.markdown(
-        f"""
-        <div class="kpi-grid">
+        _html(
+            f"""
+            <div class="kpi-grid">
             <div class="kpi-card">
-                <div class="kpi-label">Editorial Score</div>
-                <div class="kpi-value">{html.escape(score_val)}</div>
-                <div class="kpi-note">{html.escape(score_note)}</div>
+            <div class="kpi-label">Editorial Score</div>
+            <div class="kpi-value">{html.escape(score_val)}</div>
+            <div class="kpi-note">{html.escape(score_note)}</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label">Sources Grounded</div>
-                <div class="kpi-value">{scraped_ok}/{len(sources)}</div>
-                <div class="kpi-note">{total_chars:,} chars extracted</div>
+            <div class="kpi-label">Sources Grounded</div>
+            <div class="kpi-value">{scraped_ok}/{len(sources)}</div>
+            <div class="kpi-note">{total_chars:,} chars extracted</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label">Total Latency</div>
-                <div class="kpi-value">{result.get('total_duration_s', 0)}s</div>
-                <div class="kpi-note">{len(result.get('stages', []))} completed stages</div>
+            <div class="kpi-label">Total Latency</div>
+            <div class="kpi-value">{result.get('total_duration_s', 0)}s</div>
+            <div class="kpi-note">{len(result.get('stages', []))} completed stages</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label">Active Stack</div>
-                <div class="kpi-value" style="font-size:1.25rem;padding-top:0.15rem;">{html.escape(provider_text)}</div>
-                <div class="kpi-note">{len(result.get('models_used', {}))} LLM calls total</div>
+            <div class="kpi-label">Active Stack</div>
+            <div class="kpi-value" style="font-size:1.25rem;padding-top:0.15rem;">{html.escape(provider_text)}</div>
+            <div class="kpi-note">{len(result.get('models_used', {}))} LLM calls total</div>
             </div>
-        </div>
-        """,
+            </div>
+            """
+        ),
         unsafe_allow_html=True,
     )
 
@@ -682,18 +708,20 @@ def _render_result_tabs(result: dict[str, Any]) -> None:
             badge_cls = "badge-ok" if scraped else "badge-muted"
             badge_txt = f"SCRAPED · {src.get('char_count', 0):,} chars" if scraped else src.get("scrape_status", "snippet").upper()
             st.markdown(
-                f"""
-                <div class="source-card">
+                _html(
+                    f"""
+                    <div class="source-card">
                     <div class="source-header">
-                        <span class="source-domain">{html.escape(src.get('domain', ''))}</span>
-                        <span class="{badge_cls}">{html.escape(badge_txt)}</span>
+                    <span class="source-domain">{html.escape(src.get('domain', ''))}</span>
+                    <span class="{badge_cls}">{html.escape(badge_txt)}</span>
                     </div>
                     <a class="source-title" href="{html.escape(src.get('url', '#'))}" target="_blank" rel="noopener noreferrer">
-                        {html.escape(src.get('title', 'Untitled Source'))}
+                    {html.escape(src.get('title', 'Untitled Source'))}
                     </a>
                     <div class="source-snippet">{html.escape(src.get('snippet', ''))}</div>
-                </div>
-                """,
+                    </div>
+                    """
+                ),
                 unsafe_allow_html=True,
             )
             if src.get("scraped_text"):
@@ -754,7 +782,7 @@ def main() -> None:
                 f"Sources: **{config['max_results']}** · "
                 f"Scrapes: **{config['max_scrape_pages']}** · "
                 f"Auto-Revise: **{'On (< ' + str(config['revision_threshold']) + '/10)' if config['auto_revise'] else 'Off'}** "
-                "(adjust in sidebar)"
+                "(open left sidebar to adjust or override API keys)"
             )
 
     with right_col:
@@ -768,9 +796,9 @@ def main() -> None:
         if not topic.strip():
             st.warning("Enter a research topic or click one of the example prompts.")
         elif not config["provider_status"]["tavily"]:
-            st.error("TAVILY_API_KEY is missing. Add it to Streamlit Cloud Secrets or your local .env file.")
+            st.error("TAVILY_API_KEY is missing. Add it to Streamlit Secrets or the sidebar API Keys override.")
         elif not (config["provider_status"]["gemini"] or config["provider_status"]["groq"]):
-            st.error("Add GEMINI_API_KEY or GROQ_API_KEY to Streamlit Cloud Secrets or your local .env file.")
+            st.error("Add GEMINI_API_KEY or GROQ_API_KEY to Streamlit Secrets or the sidebar API Keys override.")
         else:
             live_stages = _build_initial_stage_map(config["auto_revise"])
             live_stages["discover_scrape"]["status"] = "running"
