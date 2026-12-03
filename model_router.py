@@ -21,12 +21,17 @@ ProviderPreference = Literal["hybrid", "gemini", "groq"]
 _KNOWN_KEYS = ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GROQ_API_KEY", "GROK_API_KEY", "TAVILY_API_KEY")
 
 
+_LAST_SECRETS_ERROR: str | None = None
+
+
 def _lookup_streamlit_secrets() -> dict[str, str]:
+    global _LAST_SECRETS_ERROR
     found: dict[str, str] = {}
     try:
         import streamlit as st
 
         raw = st.secrets.to_dict() if hasattr(st.secrets, "to_dict") else dict(st.secrets)
+        _LAST_SECRETS_ERROR = None
         for key, value in raw.items():
             if isinstance(value, str) and value.strip():
                 found[str(key).strip().upper()] = value.strip()
@@ -34,9 +39,15 @@ def _lookup_streamlit_secrets() -> dict[str, str]:
                 for sub_key, sub_val in value.items():
                     if isinstance(sub_val, str) and sub_val.strip():
                         found[str(sub_key).strip().upper()] = sub_val.strip()
-    except Exception:
-        pass
+    except Exception as exc:
+        _LAST_SECRETS_ERROR = f"{type(exc).__name__}: {str(exc).splitlines()[0][:140]}"
     return found
+
+
+def get_secrets_diagnostic() -> str | None:
+    """Return a safe diagnostic message if Streamlit Secrets failed to load."""
+    sync_secrets_to_env()
+    return _LAST_SECRETS_ERROR
 
 
 def sync_secrets_to_env() -> None:

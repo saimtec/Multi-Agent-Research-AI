@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import html
 import json
-import os
 import re
 from typing import Any
 
 import streamlit as st
 
 from main import execute_research_workflow
-from model_router import ProviderPreference, get_provider_status, sync_secrets_to_env
+from model_router import (
+    ProviderPreference,
+    get_provider_status,
+    get_secrets_diagnostic,
+    sync_secrets_to_env,
+)
 
 st.set_page_config(
     page_title="SaimTec Research AI",
@@ -40,13 +44,12 @@ html, body, [class*="css"] {
 
 #MainMenu, footer { visibility: hidden; }
 header[data-testid="stHeader"] {
-    background: rgba(7, 11, 20, 0.7);
-    backdrop-filter: blur(8px);
+    background: transparent !important;
 }
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding-top: 4.25rem !important;
+    padding-bottom: 3rem !important;
     max-width: 1240px;
 }
 
@@ -422,7 +425,7 @@ def _html(markup: str) -> str:
 st.markdown(_html(_CUSTOM_CSS), unsafe_allow_html=True)
 
 _DEMO_TOPICS = [
-    "Quantum Computing 2026",
+    "Quantum 2026",
     "Groq LPU vs GPU",
     "Agentic vs GraphRAG",
 ]
@@ -547,17 +550,6 @@ def _render_sidebar() -> dict[str, Any]:
             value=8,
             disabled=not auto_revise,
         )
-
-        with st.expander("API Keys (Session Override)"):
-            g_in = st.text_input("GEMINI_API_KEY", type="password", placeholder="Paste if not in Secrets")
-            q_in = st.text_input("GROQ_API_KEY", type="password", placeholder="Paste if not in Secrets")
-            t_in = st.text_input("TAVILY_API_KEY", type="password", placeholder="Paste if not in Secrets")
-            if g_in.strip():
-                os.environ["GEMINI_API_KEY"] = g_in.strip()
-            if q_in.strip():
-                os.environ["GROQ_API_KEY"] = q_in.strip()
-            if t_in.strip():
-                os.environ["TAVILY_API_KEY"] = t_in.strip()
 
         if st.session_state.history:
             st.divider()
@@ -782,7 +774,7 @@ def main() -> None:
                 f"Sources: **{config['max_results']}** · "
                 f"Scrapes: **{config['max_scrape_pages']}** · "
                 f"Auto-Revise: **{'On (< ' + str(config['revision_threshold']) + '/10)' if config['auto_revise'] else 'Off'}** "
-                "(open left sidebar to adjust or override API keys)"
+                "(open left sidebar to adjust)"
             )
 
     with right_col:
@@ -796,9 +788,17 @@ def main() -> None:
         if not topic.strip():
             st.warning("Enter a research topic or click one of the example prompts.")
         elif not config["provider_status"]["tavily"]:
-            st.error("TAVILY_API_KEY is missing. Add it to Streamlit Secrets or the sidebar API Keys override.")
+            diag = get_secrets_diagnostic()
+            hint = f" ({diag})" if diag else ""
+            st.error(
+                f"TAVILY_API_KEY is missing{hint}. Verify it is saved in Streamlit Cloud Secrets with quotes and reboot the app."
+            )
         elif not (config["provider_status"]["gemini"] or config["provider_status"]["groq"]):
-            st.error("Add GEMINI_API_KEY or GROQ_API_KEY to Streamlit Secrets or the sidebar API Keys override.")
+            diag = get_secrets_diagnostic()
+            hint = f" ({diag})" if diag else ""
+            st.error(
+                f"GEMINI_API_KEY or GROQ_API_KEY is missing{hint}. Verify Secrets format with quotes and reboot the app."
+            )
         else:
             live_stages = _build_initial_stage_map(config["auto_revise"])
             live_stages["discover_scrape"]["status"] = "running"
