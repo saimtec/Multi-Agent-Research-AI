@@ -1,0 +1,37 @@
+# Core LLM + LangChain ecosystem
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+
+# Gemini (Google GenAI + LangChain)
+langchain-google-genai>=2.0.0
+google-genai>=1.0.0
+
+# Groq (LangChain + Groq SDK)
+langchain-groq>=0.2.0
+groq>=0.11.0
+
+# Tavily Search Tool
+tavily-python>=0.3.0
+
+# Web scraping
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+lxml>=5.0.0
+
+python-dotenv>=1.0.0
+
+aiohttp>=3.9.0
+
+pandas>=2.0.0
+
+tiktoken>=0.6.0
+
+# Retry + robustness
+tenacity>=8.2.0
+
+orjson>=3.9.0
+pydantic>=2.5.0
+
+# Web UI
+streamlit>=1.38.0
