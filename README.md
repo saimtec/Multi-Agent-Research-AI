@@ -30,6 +30,7 @@ Most tutorial research agents burn through free-tier API quotas quickly because 
 ├── model_router.py         # Gemini and Groq model routing and failover logic
 ├── research_team.py        # Prompts, drafting, critique, and revision functions
 ├── web_tools.py            # Tavily search client and async HTML scraper
+├── .streamlit/config.toml  # Dark theme and headless server configuration
 ├── pyproject.toml          # Project metadata and dependencies
 ├── requirements.txt        # Python package requirements
 └── .env                    # Local API keys (gitignored)
